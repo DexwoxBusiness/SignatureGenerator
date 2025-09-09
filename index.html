@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline';"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fingerprint Generator</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        margin: 20px;
+      }
+      #fingerprint {
+        margin-top: 20px;
+        word-wrap: break-word;
+        max-width: 80%;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Generate Server Fingerprint</h1>
+    <button id="generate-btn">Generate Fingerprint</button>
+    <div id="fingerprint"></div>
+
+    <script>
+      document
+        .getElementById("generate-btn")
+        .addEventListener("click", async () => {
+          // Use the exposed function from the preload.js
+          const fingerprint = await window.electron.generateFingerprint();
+          document.getElementById(
+            "fingerprint"
+          ).innerText = `Fingerprint: ${fingerprint}`;
+        });
+    </script>
+  </body>
+</html>

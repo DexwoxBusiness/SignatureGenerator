@@ -1,0 +1,31 @@
+{
+  "name": "licensegenelectron",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "electron . --disable-gpu",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.dexwox.signatureFetcher",
+    "productName": "LicenseGenElectron",
+    "win": {
+      "target": "nsis",
+      "icon": "/home/odin/Sandbox/LicenseGenElectron/license.ico"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "/home/odin/Sandbox/LicenseGenElectron/license.png"
+    }
+  }
+}
